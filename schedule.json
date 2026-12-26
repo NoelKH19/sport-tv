@@ -5,6 +5,7 @@
     "start": 1798362000.0,
     "stop": 1798363800.0,
     "live": false,
+    "female": false,
     "channel": [
       "#EXTINF:-1 tvg-id=\"ArenaSport1Premium.si@SD\" tvg-logo=\"https://i.imgur.com/csv6YsL.png\" group-title=\"Sports\"",
       "Arena Sport 1 Premium",
@@ -19,6 +20,7 @@
     "start": 1798276080.0,
     "stop": 1798277880.0,
     "live": false,
+    "female": false,
     "channel": [
       "#EXTINF:-1 tvg-id=\"CanalPlusFoot.fr@SD\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/e/eb/Canal%2BFoot.png\" group-title=\"Sports\"",
       "Canal+ Foot (1080p)",
@@ -33,6 +35,7 @@
     "start": 1798323960.0,
     "stop": 1798331640.0,
     "live": false,
+    "female": true,
     "channel": [
       "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
       "DAZN Heldinnen x Pluto TV",
@@ -47,6 +50,7 @@
     "start": 1798337460.0,
     "stop": 1798344840.0,
     "live": false,
+    "female": true,
     "channel": [
       "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
       "DAZN Heldinnen x Pluto TV",
@@ -61,6 +65,7 @@
     "start": 1798344840.0,
     "stop": 1798351200.0,
     "live": false,
+    "female": true,
     "channel": [
       "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
       "DAZN Heldinnen x Pluto TV",
@@ -75,6 +80,7 @@
     "start": 1798356720.0,
     "stop": 1798364460.0,
     "live": false,
+    "female": true,
     "channel": [
       "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
       "DAZN Heldinnen x Pluto TV",
@@ -89,6 +95,7 @@
     "start": 1798364460.0,
     "stop": 1798372260.0,
     "live": false,
+    "female": true,
     "channel": [
       "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
       "DAZN Heldinnen x Pluto TV",
