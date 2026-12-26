@@ -67,7 +67,12 @@ jobs:
               except Exception:
                   continue
 
-          football = r'football|futbol|futebol|fussball|calcio|soccer|foot\b|fifa|uefa|betis|laliga|serie a|bundesliga'
+          football = (
+              r'football|futbol|futebol|fussball|'
+              r'calcio|soccer|foot\b|fifa|uefa|'
+              r'betis|laliga|serie a|bundesliga'
+          )
+
           other = r'darts|golf|motor|horse|strongman'
 
           selected = sorted(
@@ -107,32 +112,52 @@ jobs:
           from datetime import datetime
 
           leagues = {
-              'UEFA Champions League': r'uefa champions league|ligue des champions|liga de campeones',
+              'UEFA Champions League': r'uefa champions league|uefa women.s champions league|ligue des champions|liga de campeones',
               'UEFA Europa League': r'europa league',
               'UEFA Conference League': r'conference league',
               'Premier League': r'premier league',
-              'La Liga': r'la ?liga',
+              'La Liga': r'la ?liga|liga f\b',
               'Serie A': r'\bserie a\b',
               'Bundesliga': r'bundesliga',
-              'Ligue 1': r'ligue 1',
+              'Ligue 1': r'ligue 1|premi.re ligue|arkema',
               'Liga Portugal': r'liga portugal|primeira liga',
+              'Women Super League': r'women.s super league|\bwsl\b',
               'Formula 1': r'formula 1|formula one|\bf1\b'
           }
+
+          female_pattern = (
+              r'\bwomen\b|\bwoman\b|femminile|'
+              r'femenina|feminina|feminino|femenino|'
+              r'féminine|féminin|feminin|frauen|'
+              r'damen|ladies|femra|\(w\)|'
+              r'serie a w\b|liga f\b|\bwsl\b|arkema'
+          )
 
           channels = {}
           current = None
 
           for line in Path('/tmp/source.m3u').read_text().splitlines():
+
               if line.startswith('#EXTINF:'):
-                  m = re.match(r'(#EXTINF:(?:[^",]|"[^"]*")*),(.*)', line)
+
+                  m = re.match(
+                      r'(#EXTINF:(?:[^",]|"[^"]*")*),(.*)',
+                      line
+                  )
+
                   if m:
                       current = [m[1], m[2], []]
 
               elif current and line:
+
                   current[2].append(line)
 
                   if not line.startswith('#'):
-                      m = re.search(r'tvg-id="([^"]*)"', current[0])
+
+                      m = re.search(
+                          r'tvg-id="([^"]*)"',
+                          current[0]
+                      )
 
                       if m:
                           channels[m[1]] = current
@@ -157,8 +182,8 @@ jobs:
               ).timestamp()
 
           for p in guide.getroot().iter('programme'):
-              programmes += 1
 
+              programmes += 1
               cid = p.get('channel', '')
 
               if cid not in channels:
@@ -166,25 +191,42 @@ jobs:
 
               channel = channels[cid]
 
-              title = ' '.join((p.findtext('title') or '').split())
-              subtitle = ' '.join((p.findtext('sub-title') or '').split())
+              title = ' '.join(
+                  (p.findtext('title') or '').split()
+              )
+
+              subtitle = ' '.join(
+                  (p.findtext('sub-title') or '').split()
+              )
+
               desc = p.findtext('desc') or ''
 
-              info = f'{title} {subtitle} {desc}'
               names = f'{title} {subtitle}'
+              info = f'{names} {desc}'
 
               if not title:
                   continue
 
+              if p.find('previously-shown') is not None:
+                  continue
+
               if re.search(
-                  r'replay|highlights|rediffusion|reprise|wiederholung|strongman|cricket|indian premier league',
+                  r'replay|highlights|rediffusion|'
+                  r'wiederholung|strongman|cricket|'
+                  r'indian premier league|best of|'
+                  r'retransmisión|replica',
                   names,
                   re.I
               ):
                   continue
 
+              female = bool(
+                  re.search(female_pattern, info, re.I)
+              )
+
               match_shape = re.search(
-                  r'\bvs\b|\bversus\b|\sv\s|\sx\s|\s[-\u2013\u2014]\s',
+                  r'\bvs\b|\bversus\b|\sv\s|\sx\s|'
+                  r'\s[-\u2013\u2014]\s',
                   names,
                   re.I
               )
@@ -192,6 +234,7 @@ jobs:
               league = None
 
               for group, pattern in leagues.items():
+
                   if re.search(pattern, info, re.I):
                       league = group
                       break
@@ -200,8 +243,10 @@ jobs:
                   continue
 
               if league == 'Formula 1':
+
                   if not re.search(
-                      r'race|grand prix|gara|carrera|sprint|qualif',
+                      r'race|grand prix|gara|'
+                      r'carrera|sprint|qualif',
                       names,
                       re.I
                   ):
@@ -211,9 +256,12 @@ jobs:
                   continue
 
               try:
+
                   start = parse_date(p.get('start', ''))
                   stop = parse_date(p.get('stop', ''))
+
               except ValueError:
+
                   date_errors += 1
                   continue
 
@@ -228,13 +276,19 @@ jobs:
               live = (
                   p.find('live') is not None
                   or bool(re.search(
-                      r'\blive\b|en direct|en vivo|in diretta',
+                      r'\blive\b|en direct|'
+                      r'en vivo|in diretta',
                       names,
                       re.I
                   ))
               )
 
-              key = (league, start, name, channel[2][-1])
+              key = (
+                  league,
+                  start,
+                  name,
+                  channel[2][-1]
+              )
 
               if key in seen:
                   continue
@@ -247,14 +301,20 @@ jobs:
                   'start': start,
                   'stop': stop,
                   'live': live,
+                  'female': female,
                   'channel': channel
               })
 
           Path('schedule.json').write_text(
-              json.dumps(events, ensure_ascii=False, indent=2),
+              json.dumps(
+                  events,
+                  ensure_ascii=False,
+                  indent=2
+              ),
               encoding='utf-8'
           )
 
+          print('Channels:', len(channels))
           print('EPG programmes:', programmes)
           print('Date errors:', date_errors)
           print('Scheduled matches:', len(events))
@@ -284,8 +344,17 @@ jobs:
               'Bundesliga',
               'Ligue 1',
               'Liga Portugal',
+              'FUTBOLL FEMRA',
               'Formula 1'
           ]
+
+          female_pattern = (
+              r'\bwomen\b|\bwoman\b|femminile|'
+              r'femenina|feminina|feminino|femenino|'
+              r'féminine|féminin|feminin|frauen|'
+              r'damen|ladies|femra|\(w\)|'
+              r'serie a w\b|liga f\b|\bwsl\b|arkema'
+          )
 
           schedule = Path('schedule.json')
 
@@ -294,77 +363,129 @@ jobs:
 
           events = json.loads(schedule.read_text())
 
-          valid = []
+          groups = {name: [] for name in order}
 
           for e in events:
-              start = datetime.fromtimestamp(e['start'], tz)
-              stop = datetime.fromtimestamp(e['stop'], tz)
+
+              start = datetime.fromtimestamp(
+                  e['start'], tz
+              )
+
+              stop = datetime.fromtimestamp(
+                  e['stop'], tz
+              )
 
               if stop <= now:
                   continue
 
-              if start > now and start.date() not in (today, tomorrow):
+              if (
+                  start > now
+                  and start.date() not in (today, tomorrow)
+              ):
+                  continue
+
+              group = e['league']
+
+              if (
+                  e.get('female', False)
+                  or re.search(
+                      female_pattern,
+                      e['title'],
+                      re.I
+                  )
+                  or group == 'Women Super League'
+              ):
+                  group = 'FUTBOLL FEMRA'
+
+              if group not in groups:
                   continue
 
               running = start <= now < stop
 
-              valid.append((e, start, running))
-
-          valid.sort(
-              key=lambda x: (
-                  order.index(x[0]['league']),
-                  not x[2],
-                  x[1]
+              groups[group].append(
+                  (e, start, running)
               )
-          )
 
           output = ['#EXTM3U']
 
-          for e, start, running in valid:
+          for index, group in enumerate(order):
 
-              if running and e['live']:
-                  status = 'LIVE'
-
-              elif running:
-                  status = 'NE PROGRAM'
-
-              elif start.date() == today:
-                  status = 'SOT'
-
-              else:
-                  status = 'NESER'
-
-              channel = e['channel']
-
-              label = (
-                  f'{status} {start:%H:%M} | '
-                  f'{e["title"]} | {channel[1]}'
+              matches = sorted(
+                  groups[group],
+                  key=lambda x: (
+                      not x[2],
+                      x[1]
+                  )
               )
 
-              header = re.sub(
-                  r'\s+group-title="[^"]*"',
-                  '',
-                  channel[0]
-              )
+              if not matches:
 
-              header = re.sub(
-                  r'\s+tvg-name="[^"]*"',
-                  '',
-                  header
-              )
+                  output.append(
+                      f'#EXTINF:-1 group-title="{group}",NUK KA NDESHJE TE KONFIRMUARA'
+                  )
 
-              output.append(
-                  f'{header} group-title="{e["league"]}",{label}'
-              )
+                  output.append(
+                      f'https://example.invalid/no-match/{index}.m3u8'
+                  )
 
-              output.extend(channel[2])
+                  continue
+
+              for e, start, running in matches:
+
+                  if running and e['live']:
+                      status = 'LIVE'
+
+                  elif running:
+                      status = 'NE PROGRAM'
+
+                  elif start.date() == today:
+                      status = 'SOT'
+
+                  else:
+                      status = 'NESER'
+
+                  channel = e['channel']
+                  title = e['title']
+
+                  if group == 'FUTBOLL FEMRA':
+                      title = (
+                          f'{e["league"]} | {title}'
+                      )
+
+                  label = (
+                      f'{status} {start:%H:%M} | '
+                      f'{title} | {channel[1]}'
+                  )
+
+                  header = re.sub(
+                      r'\s+group-title="[^"]*"',
+                      '',
+                      channel[0]
+                  )
+
+                  header = re.sub(
+                      r'\s+tvg-name="[^"]*"',
+                      '',
+                      header
+                  )
+
+                  output.append(
+                      f'{header} group-title="{group}",{label}'
+                  )
+
+                  output.extend(channel[2])
 
           Path('sport.m3u').write_text(
               '\n'.join(output) + '\n',
               encoding='utf-8'
           )
 
-          print('Available matches:', len(valid))
+          print('Available matches:', sum(
+              len(v) for v in groups.values()
+          ))
+
+          for group, matches in groups.items():
+              print(f'{group}: {len(matches)}')
           PY
 
       - name: Save playlist
