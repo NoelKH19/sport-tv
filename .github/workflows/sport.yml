@@ -7,9 +7,14 @@ on:
       - '.github/workflows/sport.yml'
   schedule:
     - cron: '15 5,13,17 * * *'
+    - cron: '45 * * * *'
 
 permissions:
   contents: write
+
+concurrency:
+  group: sport-tv
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -18,16 +23,21 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
+        if: github.event_name != 'schedule' || github.event.schedule == '15 5,13,17 * * *'
         with:
           node-version: '24'
 
       - name: Download channels
+        if: github.event_name != 'schedule' || github.event.schedule == '15 5,13,17 * * *'
         run: |
           curl -fsSL --retry 2 https://iptv-org.github.io/iptv/categories/sports.m3u -o /tmp/source.m3u
 
       - name: Get programme guide
+        if: github.event_name != 'schedule' || github.event.schedule == '15 5,13,17 * * *'
         continue-on-error: true
         run: |
           git clone --depth 1 https://github.com/iptv-org/epg.git /tmp/epg
@@ -39,43 +49,46 @@ jobs:
           from pathlib import Path
 
           source = Path('/tmp/source.m3u').read_text()
-
           names = {}
+
           for line in source.splitlines():
               m = re.search(r'tvg-id="([^"]+)"', line)
               if m:
-                  names[m[1].split('@')[0]] = line.split(',')[-1]
+                  names[m[1]] = line.split(',')[-1]
 
           found = {}
 
           for file in sorted(Path('sites').rglob('*.channels.xml')):
               try:
                   for c in ET.parse(file).getroot().iter('channel'):
-                      cid = c.get('xmltv_id', '').split('@')[0]
+                      cid = c.get('xmltv_id', '')
                       if cid in names and cid not in found:
                           found[cid] = c
               except Exception:
                   continue
 
           football = r'football|futbol|futebol|fussball|calcio|soccer|foot\b|fifa|uefa|betis|laliga|serie a|bundesliga'
-          other = r'darts|golf|racing|motor|horse|strongman'
-          countries = ('al','xk','uk','gb','it','de','es','fr','pt')
+          other = r'darts|golf|motor|horse|strongman'
 
           selected = sorted(
               found,
               key=lambda x: (
                   not bool(re.search(football, names[x], re.I)),
                   bool(re.search(other, names[x], re.I)),
-                  x.rsplit('.',1)[-1] not in countries,
                   x
               )
           )[:60]
 
           root = ET.Element('channels')
+
           for cid in selected:
               root.append(found[cid])
 
-          ET.ElementTree(root).write('/tmp/channels.xml', encoding='utf-8')
+          ET.ElementTree(root).write(
+              '/tmp/channels.xml',
+              encoding='utf-8'
+          )
+
           print('EPG channels:', len(selected))
           PY
 
@@ -83,18 +96,20 @@ jobs:
 
           timeout 600 npm run grab -- --channels=/tmp/channels.xml --output=/tmp/guide.xml --days=3 --timeout=10000 --maxConnections=2
 
-      - name: Create playlist
+      - name: Find scheduled matches
+        if: github.event_name != 'schedule' || github.event.schedule == '15 5,13,17 * * *'
         run: |
           python3 <<'PY'
           import re
+          import json
           import xml.etree.ElementTree as ET
           from pathlib import Path
-          from datetime import datetime, timedelta
-          from zoneinfo import ZoneInfo
+          from datetime import datetime
 
           leagues = {
               'UEFA Champions League': r'uefa champions league|ligue des champions|liga de campeones',
               'UEFA Europa League': r'europa league',
+              'UEFA Conference League': r'conference league',
               'Premier League': r'premier league',
               'La Liga': r'la ?liga',
               'Serie A': r'\bserie a\b',
@@ -104,9 +119,7 @@ jobs:
               'Formula 1': r'formula 1|formula one|\bf1\b'
           }
 
-          football = r'football|futbol|futebol|fussball|fußball|calcio|soccer|foot\b|fifa|uefa|betis|laliga|bundesliga|serie a'
-
-          channels = []
+          channels = {}
           current = None
 
           for line in Path('/tmp/source.m3u').read_text().splitlines():
@@ -114,130 +127,256 @@ jobs:
                   m = re.match(r'(#EXTINF:(?:[^",]|"[^"]*")*),(.*)', line)
                   if m:
                       current = [m[1], m[2], []]
+
               elif current and line:
                   current[2].append(line)
+
                   if not line.startswith('#'):
-                      channels.append(current)
+                      m = re.search(r'tvg-id="([^"]*)"', current[0])
+
+                      if m:
+                          channels[m[1]] = current
+
                       current = None
 
-          def channel_id(c):
-              m = re.search(r'tvg-id="([^"]*)"', c[0])
-              return m[1].split('@')[0] if m else ''
-
-          def entry(c, group, name=None):
-              prefix = re.sub(r'\s+group-title="[^"]*"', '', c[0])
-              label = name or c[1]
-              if name:
-                  prefix = re.sub(r'\s+tvg-name="[^"]*"', '', prefix)
-              return '\n'.join([
-                  f'{prefix} group-title="{group}",{label}',
-                  *c[2]
-              ])
-
-          by_id = {channel_id(c): c for c in channels}
-          output = ['#EXTM3U']
-          groups = {name: [] for name in leagues}
           events = []
-
-          today = datetime.now(ZoneInfo('Europe/Tirane')).date()
-          tomorrow = today + timedelta(days=1)
-
-          programme_count = 0
+          seen = set()
+          programmes = 0
           date_errors = 0
 
           try:
               guide = ET.parse('/tmp/guide.xml')
-
-              for p in guide.getroot().iter('programme'):
-                  programme_count += 1
-
-                  cid = p.get('channel', '').split('@')[0]
-                  if cid not in by_id:
-                      continue
-
-                  c = by_id[cid]
-                  title = ' '.join((p.findtext('title') or '').split())
-                  subtitle = ' '.join((p.findtext('sub-title') or '').split())
-                  desc = p.findtext('desc') or ''
-                  info = f'{title} {subtitle} {desc}'
-
-                  try:
-                      start = datetime.strptime(
-                          p.get('start', '').strip(),
-                          '%Y%m%d%H%M%S %z'
-                      ).astimezone(ZoneInfo('Europe/Tirane'))
-                  except ValueError:
-                      date_errors += 1
-                      continue
-
-                  if start.date() not in (today, tomorrow):
-                      continue
-
-                  if re.search(r'highlights|replay|best of|strongman', title, re.I):
-                      continue
-
-                  matched = [
-                      group for group, pattern in leagues.items()
-                      if re.search(pattern, info, re.I)
-                  ]
-
-                  football_match = (
-                      re.search(football, info + ' ' + c[1], re.I)
-                      and re.search(r'\bvs\b|\bversus\b|\sv\s|\s-\s', title + ' ' + subtitle, re.I)
-                  )
-
-                  label = f'{start:%H:%M} | {title}'
-                  if subtitle and subtitle != title:
-                      label += f' | {subtitle}'
-                  label += f' | {c[1]}'
-
-                  if matched or football_match:
-                      day = 'NDESHJET E SOTME' if start.date() == today else 'NDESHJET E NESERME'
-                      events.append((start, entry(c, day, label)))
-
-                      for group in matched:
-                          groups[group].append((start, entry(c, group, label)))
-
           except (OSError, ET.ParseError):
-              print('EPG not available')
+              print('EPG unavailable; keeping previous schedule')
+              exit(0)
 
-          output.extend(e for _, e in sorted(events))
+          def parse_date(value):
+              return datetime.strptime(
+                  value.strip(),
+                  '%Y%m%d%H%M%S %z'
+              ).timestamp()
 
-          for group, pattern in leagues.items():
-              output.extend(e for _, e in sorted(groups[group]))
+          for p in guide.getroot().iter('programme'):
+              programmes += 1
 
-              for c in channels:
-                  if re.search(pattern, c[1], re.I) and not re.search('strongman', c[1], re.I):
-                      output.append(entry(c, group))
+              cid = p.get('channel', '')
 
-          for c in channels:
-              if re.search(football, c[1], re.I):
-                  output.append(entry(c, 'FUTBOLL'))
+              if cid not in channels:
+                  continue
 
-          for c in channels:
-              output.append(entry(c, 'TE GJITHA KANALET SPORTIVE'))
+              channel = channels[cid]
 
-          if not channels:
-              raise RuntimeError('No channels found')
+              title = ' '.join((p.findtext('title') or '').split())
+              subtitle = ' '.join((p.findtext('sub-title') or '').split())
+              desc = p.findtext('desc') or ''
+
+              info = f'{title} {subtitle} {desc}'
+              names = f'{title} {subtitle}'
+
+              if not title:
+                  continue
+
+              if re.search(
+                  r'replay|highlights|rediffusion|reprise|wiederholung|strongman|cricket|indian premier league',
+                  names,
+                  re.I
+              ):
+                  continue
+
+              match_shape = re.search(
+                  r'\bvs\b|\bversus\b|\sv\s|\sx\s|\s[-\u2013\u2014]\s',
+                  names,
+                  re.I
+              )
+
+              league = None
+
+              for group, pattern in leagues.items():
+                  if re.search(pattern, info, re.I):
+                      league = group
+                      break
+
+              if not league:
+                  continue
+
+              if league == 'Formula 1':
+                  if not re.search(
+                      r'race|grand prix|gara|carrera|sprint|qualif',
+                      names,
+                      re.I
+                  ):
+                      continue
+
+              elif not match_shape:
+                  continue
+
+              try:
+                  start = parse_date(p.get('start', ''))
+                  stop = parse_date(p.get('stop', ''))
+              except ValueError:
+                  date_errors += 1
+                  continue
+
+              if stop <= start:
+                  continue
+
+              name = title
+
+              if subtitle and subtitle != title:
+                  name += ' | ' + subtitle
+
+              live = (
+                  p.find('live') is not None
+                  or bool(re.search(
+                      r'\blive\b|en direct|en vivo|in diretta',
+                      names,
+                      re.I
+                  ))
+              )
+
+              key = (league, start, name, channel[2][-1])
+
+              if key in seen:
+                  continue
+
+              seen.add(key)
+
+              events.append({
+                  'league': league,
+                  'title': name,
+                  'start': start,
+                  'stop': stop,
+                  'live': live,
+                  'channel': channel
+              })
+
+          Path('schedule.json').write_text(
+              json.dumps(events, ensure_ascii=False, indent=2),
+              encoding='utf-8'
+          )
+
+          print('EPG programmes:', programmes)
+          print('Date errors:', date_errors)
+          print('Scheduled matches:', len(events))
+          PY
+
+      - name: Create playlist
+        run: |
+          python3 <<'PY'
+          import re
+          import json
+          from pathlib import Path
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          tz = ZoneInfo('Europe/Tirane')
+          now = datetime.now(tz)
+          today = now.date()
+          tomorrow = today + timedelta(days=1)
+
+          order = [
+              'UEFA Champions League',
+              'UEFA Europa League',
+              'UEFA Conference League',
+              'Premier League',
+              'La Liga',
+              'Serie A',
+              'Bundesliga',
+              'Ligue 1',
+              'Liga Portugal',
+              'Formula 1'
+          ]
+
+          schedule = Path('schedule.json')
+
+          if not schedule.exists():
+              schedule.write_text('[]')
+
+          events = json.loads(schedule.read_text())
+
+          valid = []
+
+          for e in events:
+              start = datetime.fromtimestamp(e['start'], tz)
+              stop = datetime.fromtimestamp(e['stop'], tz)
+
+              if stop <= now:
+                  continue
+
+              if start > now and start.date() not in (today, tomorrow):
+                  continue
+
+              running = start <= now < stop
+
+              valid.append((e, start, running))
+
+          valid.sort(
+              key=lambda x: (
+                  order.index(x[0]['league']),
+                  not x[2],
+                  x[1]
+              )
+          )
+
+          output = ['#EXTM3U']
+
+          for e, start, running in valid:
+
+              if running and e['live']:
+                  status = 'LIVE'
+
+              elif running:
+                  status = 'NE PROGRAM'
+
+              elif start.date() == today:
+                  status = 'SOT'
+
+              else:
+                  status = 'NESER'
+
+              channel = e['channel']
+
+              label = (
+                  f'{status} {start:%H:%M} | '
+                  f'{e["title"]} | {channel[1]}'
+              )
+
+              header = re.sub(
+                  r'\s+group-title="[^"]*"',
+                  '',
+                  channel[0]
+              )
+
+              header = re.sub(
+                  r'\s+tvg-name="[^"]*"',
+                  '',
+                  header
+              )
+
+              output.append(
+                  f'{header} group-title="{e["league"]}",{label}'
+              )
+
+              output.extend(channel[2])
 
           Path('sport.m3u').write_text(
               '\n'.join(output) + '\n',
               encoding='utf-8'
           )
 
-          print('Channels:', len(channels))
-          print('EPG programmes:', programme_count)
-          print('Date errors:', date_errors)
-          print('Scheduled events:', len(events))
+          print('Available matches:', len(valid))
           PY
 
       - name: Save playlist
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "Sport TV Bot"
           git config user.email "sport-tv@users.noreply.github.com"
-          git add sport.m3u
+
+          git add sport.m3u schedule.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update sports playlist"
-            git push
+            git commit -m "Update sports schedule"
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
           fi
