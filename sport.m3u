@@ -16,8 +16,8 @@ https://example.invalid/no-match/5.m3u8
 https://example.invalid/no-match/6.m3u8
 #EXTINF:-1 group-title="UEFA Conference League",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/7.m3u8
-#EXTINF:-1 group-title="Premier League",NUK KA NDESHJE TE KONFIRMUARA
-https://example.invalid/no-match/8.m3u8
+#EXTINF:-1 tvg-id="CanalPlusFoot.fr@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/eb/Canal%2BFoot.png" group-title="Premier League",NESER 21:15 | Everton vs Man City | Canal+ Foot (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/foot/index.m3u8
 #EXTINF:-1 group-title="La Liga",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/9.m3u8
 #EXTINF:-1 group-title="Serie A",NUK KA NDESHJE TE KONFIRMUARA
@@ -30,9 +30,9 @@ https://example.invalid/no-match/12.m3u8
 https://example.invalid/no-match/13.m3u8
 #EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",NE PROGRAM 22:13 | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
 https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
-#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",NESER 01:50 | Serie A Women | Ternana Women - Inter Mailand | DAZN Heldinnen x Pluto TV
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 01:50 | Serie A Women | Ternana Women - Inter Mailand | DAZN Heldinnen x Pluto TV
 https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
-#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",NESER 04:55 | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 04:55 | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
 https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
 #EXTINF:-1 group-title="Formula 1",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/15.m3u8
