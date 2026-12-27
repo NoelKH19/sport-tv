@@ -55,7 +55,7 @@ jobs:
           params = urllib.parse.urlencode({
               'dateFrom': str(today - timedelta(days=1)),
               'dateTo': str(today + timedelta(days=3)),
-              'competitions': 'CL,PL,PD,SA,BL1,FL1,PPL'
+              'competitions': 'CL,PL,PD,SA,BL1,FL1,PPL,WC,EC'
           })
 
           url = 'https://api.football-data.org/v4/matches?' + params
@@ -98,10 +98,9 @@ jobs:
           import xml.etree.ElementTree as ET
           from pathlib import Path
 
-          source = Path('/tmp/source.m3u').read_text()
           names = {}
 
-          for line in source.splitlines():
+          for line in Path('/tmp/source.m3u').read_text().splitlines():
               m = re.search(r'tvg-id="([^"]+)"', line)
 
               if m:
@@ -121,10 +120,9 @@ jobs:
                   continue
 
           football = (
-              r'football|futbol|futebol|fussball|'
-              r'calcio|soccer|foot\b|fifa|uefa|'
-              r'betis|laliga|serie a|bundesliga|'
-              r'5gold|5live|5sport'
+              r'football|futbol|futebol|fussball|calcio|soccer|'
+              r'foot\b|fifa|uefa|betis|laliga|serie a|'
+              r'bundesliga|5gold|5live|5sport'
           )
 
           other = r'darts|golf|motor|horse|strongman'
@@ -154,7 +152,12 @@ jobs:
 
           npm ci || npm install
 
-          timeout 600 npm run grab -- --channels=/tmp/channels.xml --output=/tmp/guide.xml --days=3 --timeout=10000 --maxConnections=2
+          timeout 600 npm run grab -- \
+            --channels=/tmp/channels.xml \
+            --output=/tmp/guide.xml \
+            --days=3 \
+            --timeout=10000 \
+            --maxConnections=2
 
       - name: Match football calendar with TV channels
         if: github.event_name != 'schedule' || github.event.schedule == '15 5,13,17 * * *'
@@ -168,6 +171,8 @@ jobs:
           from datetime import datetime
 
           competitions = {
+              'WC': 'FIFA World Cup',
+              'EC': 'UEFA European Championship',
               'CL': 'UEFA Champions League',
               'PL': 'Premier League',
               'PD': 'La Liga',
@@ -178,69 +183,101 @@ jobs:
           }
 
           leagues = {
-              'UEFA Champions League': r'uefa champions league|uefa women.s champions league|ligue des champions|liga de campeones',
-              'UEFA Europa League': r'europa league',
-              'UEFA Conference League': r'conference league',
-              'Premier League': r'premier league',
-              'La Liga': r'la ?liga|liga f\b',
-              'Serie A': r'\bserie a\b',
-              'Bundesliga': r'bundesliga',
-              'Ligue 1': r'ligue 1|premi.re ligue|arkema',
-              'Liga Portugal': r'liga portugal|primeira liga',
-              'Women Super League': r'women.s super league|\bwsl\b',
-              'Formula 1': r'formula 1|formula one|\bf1\b'
+              'FIFA World Cup':
+                  r'fifa world cup|coupe du monde|copa del mundo|weltmeisterschaft',
+
+              'UEFA European Championship':
+                  r'uefa european championship|uefa euro|euro 20\d{2}|europameisterschaft',
+
+              'UEFA Nations League':
+                  r'uefa nations league|ligue des nations|liga de naciones',
+
+              'Copa America':
+                  r'copa am[eé]rica',
+
+              'UEFA Champions League':
+                  r'uefa champions league|uefa women.s champions league|ligue des champions|liga de campeones',
+
+              'UEFA Europa League':
+                  r'europa league',
+
+              'UEFA Conference League':
+                  r'conference league',
+
+              'Premier League':
+                  r'premier league',
+
+              'La Liga':
+                  r'la ?liga|liga f\b',
+
+              'Serie A':
+                  r'\bserie a\b',
+
+              'Bundesliga':
+                  r'bundesliga',
+
+              'Ligue 1':
+                  r'ligue 1|premi.re ligue|arkema',
+
+              'Liga Portugal':
+                  r'liga portugal|primeira liga',
+
+              'Women Super League':
+                  r'women.s super league|\bwsl\b',
+
+              'Formula 1':
+                  r'formula 1|formula one|\bf1\b'
           }
 
           female_pattern = (
-              r'\bwomen\b|\bwoman\b|femminile|'
-              r'femenina|feminina|feminino|femenino|'
-              r'féminine|féminin|feminin|frauen|'
-              r'damen|ladies|femra|\(w\)|'
+              r'\bwomen\b|\bwoman\b|femminile|femenina|'
+              r'feminina|feminino|femenino|féminine|féminin|'
+              r'feminin|frauen|damen|ladies|femra|\(w\)|'
               r'serie a w\b|liga f\b|\bwsl\b|arkema'
+          )
+
+          excluded_pattern = (
+              r'replay|highlights|rediffusion|wiederholung|'
+              r'strongman|cricket|indian premier league|'
+              r'best of|retransmisión|replica|'
+              r'match preview|match analysis'
+          )
+
+          live_pattern = (
+              r'\blive\b|en direct|en vivo|in diretta|'
+              r'en directo|ao vivo'
           )
 
           def norm(s):
               s = unicodedata.normalize(
                   'NFKD', str(s or '')
-              ).encode(
-                  'ascii', 'ignore'
-              ).decode().lower()
+              ).encode('ascii', 'ignore').decode().lower()
 
-              return ' '.join(
-                  re.findall(r'[a-z0-9]+', s)
-              )
+              return ' '.join(re.findall(r'[a-z0-9]+', s))
 
           def aliases(team):
-
               names = {
                   norm(team.get(k))
                   for k in ['name', 'shortName', 'tla']
               }
 
               for name in list(names):
-
                   clean = ' '.join(
                       x for x in name.split()
-                      if x not in (
-                          'fc', 'afc', 'cf', 'sc'
-                      )
+                      if x not in ('fc', 'afc', 'cf', 'sc')
                   )
 
                   names.add(clean)
 
                   names.add(
-                      clean.replace(
-                          'manchester', 'man'
-                      ).replace(
-                          'united', 'utd'
-                      )
+                      clean.replace('manchester', 'man')
+                           .replace('united', 'utd')
                   )
 
               return {
                   x for x in names
-                  if len(x) >= 3 and x not in {
-                      'united', 'city', 'sport', 'club'
-                  }
+                  if len(x) >= 3
+                  and x not in {'united', 'city', 'sport', 'club'}
               }
 
           def contains_team(text, names):
@@ -261,7 +298,6 @@ jobs:
           current = None
 
           for line in Path('/tmp/source.m3u').read_text().splitlines():
-
               if line.startswith('#EXTINF:'):
 
                   m = re.match(
@@ -273,17 +309,15 @@ jobs:
                       current = [m[1], m[2], []]
 
               elif current and line:
-
                   current[2].append(line)
 
                   if not line.startswith('#'):
-
                       m = re.search(
                           r'tvg-id="([^"]*)"',
                           current[0]
                       )
 
-                      if m:
+                      if m and m[1]:
                           channels[m[1]] = current
 
                       current = None
@@ -292,16 +326,12 @@ jobs:
           api_ok = Path('/tmp/fixtures.json').exists()
 
           if api_ok:
-
               data = json.loads(
                   Path('/tmp/fixtures.json').read_text()
               )
 
               for match in data.get('matches', []):
-
-                  code = match.get(
-                      'competition', {}
-                  ).get('code')
+                  code = match.get('competition', {}).get('code')
 
                   if code not in competitions:
                       continue
@@ -323,9 +353,7 @@ jobs:
 
                   try:
                       kickoff = datetime.fromisoformat(
-                          match['utcDate'].replace(
-                              'Z', '+00:00'
-                          )
+                          match['utcDate'].replace('Z', '+00:00')
                       ).timestamp()
 
                   except Exception:
@@ -341,12 +369,14 @@ jobs:
                   })
 
           try:
-
               guide = ET.parse('/tmp/guide.xml')
 
           except (OSError, ET.ParseError):
-
               print('EPG unavailable; keeping previous schedule')
+
+              if not Path('schedule.json').exists():
+                  Path('schedule.json').write_text('[]')
+
               exit(0)
 
           events = []
@@ -358,7 +388,6 @@ jobs:
           date_errors = 0
 
           for p in guide.getroot().iter('programme'):
-
               programmes += 1
 
               cid = p.get('channel', '')
@@ -387,15 +416,7 @@ jobs:
               if p.find('previously-shown') is not None:
                   continue
 
-              if re.search(
-                  r'replay|highlights|rediffusion|'
-                  r'wiederholung|strongman|cricket|'
-                  r'indian premier league|best of|'
-                  r'retransmisión|replica|'
-                  r'match preview|match analysis',
-                  names,
-                  re.I
-              ):
+              if re.search(excluded_pattern, names, re.I):
                   continue
 
               female = bool(
@@ -403,12 +424,10 @@ jobs:
               )
 
               try:
-
                   start = parse_date(p.get('start', ''))
                   stop = parse_date(p.get('stop', ''))
 
               except ValueError:
-
                   date_errors += 1
                   continue
 
@@ -418,9 +437,7 @@ jobs:
               candidates = []
 
               if not female:
-
                   for f in fixtures:
-
                       kickoff = f['kickoff']
 
                       if abs(start - kickoff) > 5400:
@@ -439,32 +456,35 @@ jobs:
               event_title = title
               kickoff = start
 
-              if len(candidates) == 1:
+              live = (
+                  p.find('live') is not None
+                  or bool(re.search(live_pattern, names, re.I))
+              )
 
+              if len(candidates) == 1:
                   f = candidates[0]
 
                   league = f['league']
                   kickoff = f['kickoff']
 
-                  home = f['home'].get(
-                      'shortName'
-                  ) or f['home']['name']
+                  home = (
+                      f['home'].get('shortName')
+                      or f['home']['name']
+                  )
 
-                  away = f['away'].get(
-                      'shortName'
-                  ) or f['away']['name']
+                  away = (
+                      f['away'].get('shortName')
+                      or f['away']['name']
+                  )
 
                   event_title = f'{home} vs {away}'
-
                   calendar_matches += 1
 
               elif len(candidates) > 1:
                   continue
 
               else:
-
                   for group, pattern in leagues.items():
-
                       if re.search(pattern, info, re.I):
                           league = group
                           break
@@ -476,24 +496,21 @@ jobs:
                       api_ok
                       and league in competitions.values()
                       and not female
+                      and not live
                   ):
                       continue
 
                   if league == 'Formula 1':
-
                       if not re.search(
-                          r'race|grand prix|gara|'
-                          r'carrera|sprint|qualif',
+                          r'race|grand prix|gara|carrera|sprint|qualif',
                           names,
                           re.I
                       ):
                           continue
 
                   else:
-
                       if not re.search(
-                          r'\bvs\b|\bversus\b|\sv\s|\sx\s|'
-                          r'[-\u2013\u2014]',
+                          r'\bvs\b|\bversus\b|\sv\s|\sx\s|[-\u2013\u2014]',
                           names,
                           re.I
                       ):
@@ -506,16 +523,6 @@ jobs:
                       event_title += ' | ' + subtitle
 
                   epg_matches += 1
-
-              live = (
-                  p.find('live') is not None
-                  or bool(re.search(
-                      r'\blive\b|en direct|'
-                      r'en vivo|in diretta',
-                      names,
-                      re.I
-                  ))
-              )
 
               key = (
                   league,
@@ -567,11 +574,17 @@ jobs:
           from zoneinfo import ZoneInfo
 
           tz = ZoneInfo('Europe/Tirane')
+
           now = datetime.now(tz)
           today = now.date()
           tomorrow = today + timedelta(days=1)
 
           order = [
+              'LIVE',
+              'FIFA World Cup',
+              'UEFA European Championship',
+              'UEFA Nations League',
+              'Copa America',
               'UEFA Champions League',
               'UEFA Europa League',
               'UEFA Conference League',
@@ -585,63 +598,118 @@ jobs:
               'Formula 1'
           ]
 
-          female_pattern = (
-              r'women|woman|femminile|femenina|'
-              r'feminina|feminino|femenino|'
-              r'féminine|féminin|feminin|'
-              r'frauen|damen|ladies|femra|'
-              r'\(w\)|serie a w\b|liga f\b|wsl\b'
+          groups = {
+              name: []
+              for name in order
+          }
+
+          if not Path('schedule.json').exists():
+              Path('schedule.json').write_text('[]')
+
+          events = json.loads(
+              Path('schedule.json').read_text()
           )
 
-          schedule = Path('schedule.json')
+          female_pattern = (
+              r'\bwomen\b|\bwoman\b|femminile|femenina|'
+              r'feminina|féminine|feminin|frauen|'
+              r'damen|ladies|femra|\(w\)|'
+              r'serie a w\b|liga f\b|\bwsl\b|arkema'
+          )
 
-          if not schedule.exists():
-              schedule.write_text('[]')
+          def entry(channel, group, label):
+              header = channel[0]
 
-          events = json.loads(schedule.read_text())
+              header = re.sub(
+                  r'\s+group-title="[^"]*"',
+                  '',
+                  header
+              )
 
-          groups = {name: [] for name in order}
+              header = re.sub(
+                  r'\s+tvg-name="[^"]*"',
+                  '',
+                  header
+              )
+
+              label = label.replace('"', "'")
+              label = label.replace('\n', ' ')
+
+              lines = [
+                  f'{header} group-title="{group}",{label}'
+              ]
+
+              lines.extend(channel[2])
+
+              return lines
+
+          total = 0
+          live_count = 0
 
           for e in events:
-
-              start = datetime.fromtimestamp(
-                  e['start'], tz
-              )
-
-              stop = datetime.fromtimestamp(
-                  e['stop'], tz
-              )
+              start = datetime.fromtimestamp(e['start'], tz)
+              stop = datetime.fromtimestamp(e['stop'], tz)
 
               if stop <= now:
                   continue
 
-              if (
-                  start > now
-                  and start.date() not in (today, tomorrow)
-              ):
+              running = start <= now < stop
+
+              if not running and start.date() not in (today, tomorrow):
                   continue
 
               group = e['league']
+              title = e['title']
 
-              if (
+              female = (
                   e.get('female', False)
-                  or re.search(
-                      female_pattern,
-                      e['title'],
-                      re.I
-                  )
+                  or bool(re.search(female_pattern, title, re.I))
                   or group == 'Women Super League'
-              ):
+              )
+
+              if female:
                   group = 'FUTBOLL FEMRA'
 
               if group not in groups:
                   continue
 
-              running = start <= now < stop
+              if running:
+                  status = 'LIVE' if e.get('live') else 'NE PROGRAM'
 
-              groups[group].append(
-                  (e, start, running)
+              elif start.date() == today:
+                  status = 'SOT'
+
+              else:
+                  status = 'NESER'
+
+              time = start.strftime('%H:%M')
+
+              channel_name = e['channel'][1]
+
+              label = (
+                  f'{status} {time} | '
+                  f'{title} | {channel_name}'
               )
+
+              groups[group].append((
+                  e['start'],
+                  entry(e['channel'], group, label)
+              ))
+
+              total += 1
+
+              if running:
+                  live_label = (
+                      f'{status} | {group} | '
+                      f'{title} | {channel_name}'
+                  )
+
+                  groups['LIVE'].append((
+                      e['start'],
+                      entry(e['channel'], 'LIVE', live_label)
+                  ))
+
+                  live_count += 1
 
           output = [
               '#EXTM3U',
@@ -649,69 +717,26 @@ jobs:
           ]
 
           for index, group in enumerate(order):
-
-              matches = sorted(
+              items = sorted(
                   groups[group],
-                  key=lambda x: (
-                      not x[2],
-                      x[1]
-                  )
+                  key=lambda item: item[0]
               )
 
-              if not matches:
+              if items:
+                  for _, lines in items:
+                      output.extend(lines)
 
-                  output.append(
-                      f'#EXTINF:-1 group-title="{group}",NUK KA NDESHJE TE KONFIRMUARA'
-                  )
-
-                  output.append(
-                      f'https://example.invalid/no-match/{index}.m3u8'
-                  )
-
-                  continue
-
-              for e, start, running in matches:
-
-                  if running and e['live']:
-                      status = 'LIVE'
-
-                  elif running:
-                      status = 'NE PROGRAM'
-
-                  elif start.date() == today:
-                      status = 'SOT'
+              else:
+                  if group == 'LIVE':
+                      message = 'NUK KA NDESHJE LIVE'
 
                   else:
-                      status = 'NESER'
+                      message = 'NUK KA NDESHJE TE KONFIRMUARA'
 
-                  channel = e['channel']
-                  title = e['title']
-
-                  if group == 'FUTBOLL FEMRA':
-                      title = f'{e["league"]} | {title}'
-
-                  label = (
-                      f'{status} {start:%H:%M} | '
-                      f'{title} | {channel[1]}'
-                  )
-
-                  header = re.sub(
-                      r'\s+group-title="[^"]*"',
-                      '',
-                      channel[0]
-                  )
-
-                  header = re.sub(
-                      r'\s+tvg-name="[^"]*"',
-                      '',
-                      header
-                  )
-
-                  output.append(
-                      f'{header} group-title="{group}",{label}'
-                  )
-
-                  output.extend(channel[2])
+                  output.extend([
+                      f'#EXTINF:-1 group-title="{group}",{message}',
+                      f'https://example.invalid/no-match/{index}.m3u8'
+                  ])
 
           Path('sport.m3u').write_text(
               '\n'.join(output) + '\n',
@@ -720,19 +745,25 @@ jobs:
 
           readme = Path('README.md')
 
-          attribution = 'Football data provided by the Football-Data.org API'
+          text = (
+              readme.read_text(encoding='utf-8')
+              if readme.exists()
+              else '# Sport TV\n'
+          )
 
-          text = readme.read_text() if readme.exists() else '# Sport TV\n'
+          attribution = 'Football data provided by the Football-Data.org API.'
 
           if attribution not in text:
-              readme.write_text(text + '\n\n' + attribution + '\n')
+              readme.write_text(
+                  text + '\n\n' + attribution + '\n',
+                  encoding='utf-8'
+              )
 
-          print('Available matches:', sum(
-              len(v) for v in groups.values()
-          ))
+          print('Available matches:', total)
+          print('Currently scheduled live events:', live_count)
 
-          for group, matches in groups.items():
-              print(f'{group}: {len(matches)}')
+          for group in order:
+              print(f'{group}: {len(groups[group])}')
           PY
 
       - name: Save playlist
