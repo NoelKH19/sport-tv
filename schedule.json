@@ -17,36 +17,6 @@
   {
     "league": "Serie A",
     "title": "Serie A femminile | Juventus Turin - Como Women",
-    "start": 1798446840.0,
-    "stop": 1798454520.0,
-    "live": false,
-    "female": true,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
-      "DAZN Heldinnen x Pluto TV",
-      [
-        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Serie A",
-    "title": "Serie A femminile | AS Rom - Inter Mailand",
-    "start": 1798454520.0,
-    "stop": 1798462260.0,
-    "live": false,
-    "female": true,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
-      "DAZN Heldinnen x Pluto TV",
-      [
-        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Serie A",
-    "title": "Serie A femminile | Juventus Turin - Como Women",
     "start": 1798471500.0,
     "stop": 1798479180.0,
     "live": false,
@@ -75,10 +45,40 @@
     ]
   },
   {
+    "league": "Serie A",
+    "title": "Serie A femminile | Juventus Turin - Como Women",
+    "start": 1798496160.0,
+    "stop": 1798503840.0,
+    "live": false,
+    "female": true,
+    "channel": [
+      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
+      "DAZN Heldinnen x Pluto TV",
+      [
+        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
+      ]
+    ]
+  },
+  {
+    "league": "Serie A",
+    "title": "Serie A femminile | AS Rom - Inter Mailand",
+    "start": 1798503840.0,
+    "stop": 1798511640.0,
+    "live": false,
+    "female": true,
+    "channel": [
+      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
+      "DAZN Heldinnen x Pluto TV",
+      [
+        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
+      ]
+    ]
+  },
+  {
     "league": "Premier League",
-    "title": "Everton vs Man City",
-    "start": 1798575300.0,
-    "stop": 1798581600.0,
+    "title": "Newcastle vs Nottingham",
+    "start": 1798659000.0,
+    "stop": 1798662600.0,
     "live": false,
     "female": false,
     "channel": [
@@ -86,6 +86,21 @@
       "ESPN 2 Latin America Colombia (1080p)",
       [
         "http://38.211.118.56:50002/play/a0fa/index.m3u8"
+      ]
+    ]
+  },
+  {
+    "league": "Premier League",
+    "title": "Fulham vs Arsenal",
+    "start": 1798659000.0,
+    "stop": 1798662600.0,
+    "live": false,
+    "female": false,
+    "channel": [
+      "#EXTINF:-1 tvg-id=\"ESPN3LatinAmerica.us@South\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png\" group-title=\"Sports\"",
+      "ESPN 3 Latin America (1080p)",
+      [
+        "http://38.250.174.39:8199/play/a01l/index.m3u8"
       ]
     ]
   },
