@@ -1,7 +1,7 @@
 #EXTM3U
 # Football data provided by the Football-Data.org API
-#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="LIVE",NE PROGRAM | FUTBOLL FEMRA | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
-https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
+#EXTINF:-1 group-title="LIVE",NUK KA NDESHJE LIVE
+https://example.invalid/no-match/0.m3u8
 #EXTINF:-1 group-title="FIFA World Cup",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/1.m3u8
 #EXTINF:-1 group-title="UEFA European Championship",NUK KA NDESHJE TE KONFIRMUARA
@@ -16,8 +16,8 @@ https://example.invalid/no-match/5.m3u8
 https://example.invalid/no-match/6.m3u8
 #EXTINF:-1 group-title="UEFA Conference League",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/7.m3u8
-#EXTINF:-1 tvg-id="CanalPlusFoot.fr@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/eb/Canal%2BFoot.png" group-title="Premier League",NESER 21:15 | Everton vs Man City | Canal+ Foot (1080p)
-http://edge02.cdn.omxx.net/live/fr/fr/unit/foot/index.m3u8
+#EXTINF:-1 tvg-id="ESPN2LatinAmerica.us@Colombia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png" group-title="Premier League",NESER 21:15 | Everton vs Man City | ESPN 2 Latin America Colombia (1080p)
+http://38.211.118.56:50002/play/a0fa/index.m3u8
 #EXTINF:-1 group-title="La Liga",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/9.m3u8
 #EXTINF:-1 group-title="Serie A",NUK KA NDESHJE TE KONFIRMUARA
@@ -28,7 +28,13 @@ https://example.invalid/no-match/11.m3u8
 https://example.invalid/no-match/12.m3u8
 #EXTINF:-1 group-title="Liga Portugal",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/13.m3u8
-#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",NE PROGRAM 04:55 | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 09:34 | Serie A femminile | Juventus Turin - Como Women | DAZN Heldinnen x Pluto TV
+https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 11:42 | Serie A femminile | AS Rom - Inter Mailand | DAZN Heldinnen x Pluto TV
+https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 16:25 | Serie A femminile | Juventus Turin - Como Women | DAZN Heldinnen x Pluto TV
+https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 18:33 | Serie A femminile | AS Rom - Inter Mailand | DAZN Heldinnen x Pluto TV
 https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
 #EXTINF:-1 group-title="Formula 1",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/15.m3u8
