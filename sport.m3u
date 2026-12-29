@@ -16,20 +16,12 @@ https://example.invalid/no-match/5.m3u8
 https://example.invalid/no-match/6.m3u8
 #EXTINF:-1 group-title="UEFA Conference League",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/7.m3u8
-#EXTINF:-1 tvg-id="ESPNLatinAmerica.us@Colombia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png" group-title="Premier League",SOT 21:15 | Everton vs Man City | ESPN Latin America Colombia (1080p)
-http://181.78.211.244:8005/play/a08q/index.m3u8
-#EXTINF:-1 tvg-id="ESPN2LatinAmerica.us@Colombia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png" group-title="Premier League",NESER 20:30 | Newcastle vs Nottingham | ESPN 2 Latin America Colombia (1080p)
-http://38.211.118.56:50002/play/a0fa/index.m3u8
-#EXTINF:-1 tvg-id="ESPN3LatinAmerica.us@South" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png" group-title="Premier League",NESER 20:30 | Fulham vs Arsenal | ESPN 3 Latin America (1080p)
-http://38.250.174.39:8199/play/a01l/index.m3u8
 #EXTINF:-1 tvg-id="ESPN4LatinAmerica.us@South" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/960px-ESPN_4_logo.svg.png" group-title="Premier League",NESER 20:30 | Newcastle vs Nottingham | ESPN 4 Latin America (1080p)
 http://38.250.174.39:8199/play/a03i/index.m3u8
 #EXTINF:-1 tvg-id="SportitaliaSolocalcio.it@SD" tvg-logo="https://i.imgur.com/hu56Ya5.png" group-title="Premier League",NESER 20:30 | Coventry City vs Brentford | Sportitalia Solocalcio (1080p)
 https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8
 #EXTINF:-1 tvg-id="ArenaSport1Premium.si@SD" tvg-logo="https://i.imgur.com/csv6YsL.png" group-title="Premier League",NESER 21:15 | Aston Villa vs Liverpool | Arena Sport 1 Premium
 http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vhWLdkJ_3C0RZgs4W19uhl8S3kU0l__4SxERjFMDgcT6
-#EXTINF:-1 tvg-id="ESPNLatinAmerica.us@Colombia" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png" group-title="Premier League",NESER 21:15 | Aston Villa vs Liverpool | ESPN Latin America Colombia (1080p)
-http://181.78.211.244:8005/play/a08q/index.m3u8
 #EXTINF:-1 group-title="La Liga",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/9.m3u8
 #EXTINF:-1 group-title="Serie A",NUK KA NDESHJE TE KONFIRMUARA
@@ -40,9 +32,15 @@ https://example.invalid/no-match/11.m3u8
 https://example.invalid/no-match/12.m3u8
 #EXTINF:-1 group-title="Liga Portugal",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/13.m3u8
-#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 14:55 | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
-https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
 #EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 17:05 | Serie A Women | Ternana Women - Inter Mailand | DAZN Heldinnen x Pluto TV
+https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 21:00 | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
+https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 23:10 | Serie A Women | Ternana Women - Inter Mailand | DAZN Heldinnen x Pluto TV
+https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",NESER 02:47 | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
+https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",NESER 04:59 | Serie A Women | Ternana Women - Inter Mailand | DAZN Heldinnen x Pluto TV
 https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
 #EXTINF:-1 group-title="Formula 1",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/15.m3u8
