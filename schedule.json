@@ -16,9 +16,9 @@
   },
   {
     "league": "Serie A",
-    "title": "Serie A Women | Parma - SSC Neapel",
-    "start": 1798574400.0,
-    "stop": 1798582200.0,
+    "title": "Serie A femminile | AS Rom - Inter Mailand",
+    "start": 1798615920.0,
+    "stop": 1798623660.0,
     "live": false,
     "female": true,
     "channel": [
@@ -31,9 +31,9 @@
   },
   {
     "league": "Serie A",
-    "title": "Serie A Women | Ternana Women - Inter Mailand",
-    "start": 1798582200.0,
-    "stop": 1798589940.0,
+    "title": "Serie A femminile | Juventus Turin - Como Women",
+    "start": 1798623660.0,
+    "stop": 1798631340.0,
     "live": false,
     "female": true,
     "channel": [
@@ -46,9 +46,9 @@
   },
   {
     "league": "Serie A",
-    "title": "Serie A Women | Parma - SSC Neapel",
-    "start": 1798595220.0,
-    "stop": 1798603140.0,
+    "title": "Serie A femminile | AS Rom - Inter Mailand",
+    "start": 1798636860.0,
+    "stop": 1798644600.0,
     "live": false,
     "female": true,
     "channel": [
@@ -61,9 +61,9 @@
   },
   {
     "league": "Serie A",
-    "title": "Serie A Women | Ternana Women - Inter Mailand",
-    "start": 1798603140.0,
-    "stop": 1798610400.0,
+    "title": "Serie A femminile | Juventus Turin - Como Women",
+    "start": 1798644600.0,
+    "stop": 1798652280.0,
     "live": false,
     "female": true,
     "channel": [
@@ -75,32 +75,17 @@
     ]
   },
   {
-    "league": "Premier League",
-    "title": "Newcastle vs Nottingham",
-    "start": 1798659000.0,
-    "stop": 1798666200.0,
+    "league": "Serie A",
+    "title": "Serie A femminile | AS Rom - Inter Mailand",
+    "start": 1798657740.0,
+    "stop": 1798665540.0,
     "live": false,
-    "female": false,
+    "female": true,
     "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPN2LatinAmerica.us@Colombia\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png\" group-title=\"Sports\"",
-      "ESPN 2 Latin America Colombia (1080p)",
+      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
+      "DAZN Heldinnen x Pluto TV",
       [
-        "http://38.211.118.56:50002/play/a0fa/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Premier League",
-    "title": "Fulham vs Arsenal",
-    "start": 1798659000.0,
-    "stop": 1798666200.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPN3LatinAmerica.us@South\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png\" group-title=\"Sports\"",
-      "ESPN 3 Latin America (1080p)",
-      [
-        "http://38.250.174.39:8199/play/a01l/index.m3u8"
+        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
       ]
     ]
   },
@@ -116,36 +101,6 @@
       "ESPN 4 Latin America (1080p)",
       [
         "http://38.250.174.39:8199/play/a03i/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Premier League",
-    "title": "Everton vs Man City",
-    "start": 1798575300.0,
-    "stop": 1798582200.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPNLatinAmerica.us@Colombia\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png\" group-title=\"Sports\"",
-      "ESPN Latin America Colombia (1080p)",
-      [
-        "http://181.78.211.244:8005/play/a08q/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Premier League",
-    "title": "Aston Villa vs Liverpool",
-    "start": 1798661700.0,
-    "stop": 1798668600.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPNLatinAmerica.us@Colombia\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png\" group-title=\"Sports\"",
-      "ESPN Latin America Colombia (1080p)",
-      [
-        "http://181.78.211.244:8005/play/a08q/index.m3u8"
       ]
     ]
   },
