@@ -47,36 +47,6 @@
   {
     "league": "Serie A",
     "title": "Serie A Women | Ternana Women - Inter Mailand",
-    "start": 1798731000.0,
-    "stop": 1798738800.0,
-    "live": false,
-    "female": true,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
-      "DAZN Heldinnen x Pluto TV",
-      [
-        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Serie A",
-    "title": "Serie A Women | Parma - SSC Neapel",
-    "start": 1798738800.0,
-    "stop": 1798746600.0,
-    "live": false,
-    "female": true,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
-      "DAZN Heldinnen x Pluto TV",
-      [
-        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Serie A",
-    "title": "Serie A Women | Ternana Women - Inter Mailand",
     "start": 1798755720.0,
     "stop": 1798763520.0,
     "live": false,
@@ -106,91 +76,31 @@
   },
   {
     "league": "Serie A",
-    "title": "Cagliari vs Genoa",
-    "start": 1798889400.0,
-    "stop": 1798896300.0,
+    "title": "Serie A Women | Parma - SSC Neapel",
+    "start": 1798776480.0,
+    "stop": 1798783200.0,
     "live": false,
-    "female": false,
+    "female": true,
     "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPN2LatinAmerica.us@Colombia\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png\" group-title=\"Sports\"",
-      "ESPN 2 Latin America Colombia (1080p)",
+      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
+      "DAZN Heldinnen x Pluto TV",
       [
-        "http://38.211.118.56:50002/play/a0fa/index.m3u8"
+        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
       ]
     ]
   },
   {
     "league": "Serie A",
-    "title": "Fiorentina vs Lazio",
-    "start": 1798898400.0,
-    "stop": 1798905300.0,
+    "title": "Serie A femminile | AS Rom - Inter Mailand",
+    "start": 1798791180.0,
+    "stop": 1798798980.0,
     "live": false,
-    "female": false,
+    "female": true,
     "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPN2LatinAmerica.us@Colombia\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png\" group-title=\"Sports\"",
-      "ESPN 2 Latin America Colombia (1080p)",
+      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
+      "DAZN Heldinnen x Pluto TV",
       [
-        "http://38.211.118.56:50002/play/a0fa/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Serie A",
-    "title": "Roma vs Frosinone",
-    "start": 1798909200.0,
-    "stop": 1798916100.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPN2LatinAmerica.us@Colombia\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png\" group-title=\"Sports\"",
-      "ESPN 2 Latin America Colombia (1080p)",
-      [
-        "http://38.211.118.56:50002/play/a0fa/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Serie A",
-    "title": "Monza vs Milan",
-    "start": 1798919100.0,
-    "stop": 1798926000.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPN2LatinAmerica.us@Colombia\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png\" group-title=\"Sports\"",
-      "ESPN 2 Latin America Colombia (1080p)",
-      [
-        "http://38.211.118.56:50002/play/a0fa/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "La Liga",
-    "title": "Real Sociedad vs Osasuna",
-    "start": 1798911000.0,
-    "stop": 1798918200.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPN3LatinAmerica.us@South\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png\" group-title=\"Sports\"",
-      "ESPN 3 Latin America (1080p)",
-      [
-        "http://38.250.174.39:8199/play/a01l/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Ligue 1",
-    "title": "Monaco vs Nice",
-    "start": 1798920000.0,
-    "stop": 1798927200.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPN3LatinAmerica.us@South\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png\" group-title=\"Sports\"",
-      "ESPN 3 Latin America (1080p)",
-      [
-        "http://38.250.174.39:8199/play/a01l/index.m3u8"
+        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
       ]
     ]
   },
@@ -251,144 +161,6 @@
       "ESPN 4 Latin America (1080p)",
       [
         "http://38.250.174.39:8199/play/a03i/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "La Liga",
-    "title": "Levante vs Valencia",
-    "start": 1798902900.0,
-    "stop": 1798910100.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPNDeportes.us@SD\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/ESPN_Deportes.svg/960px-ESPN_Deportes.svg.png\" group-title=\"Sports\"",
-      "ESPN Deportes (1080p)",
-      [
-        "http://168.228.194.242:48002/play/a0of/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "La Liga",
-    "title": "Espanyol vs Barça",
-    "start": 1798920000.0,
-    "stop": 1798927200.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPNDeportes.us@SD\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/ESPN_Deportes.svg/960px-ESPN_Deportes.svg.png\" group-title=\"Sports\"",
-      "ESPN Deportes (1080p)",
-      [
-        "http://168.228.194.242:48002/play/a0of/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Premier League",
-    "title": "Leeds United vs Everton",
-    "start": 1798833600.0,
-    "stop": 1798840800.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPNLatinAmerica.us@Colombia\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png\" group-title=\"Sports\"",
-      "ESPN Latin America Colombia (1080p)",
-      [
-        "http://181.78.211.244:8005/play/a08q/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Premier League",
-    "title": "Arsenal vs Ipswich Town",
-    "start": 1798902000.0,
-    "stop": 1798908900.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPNLatinAmerica.us@Colombia\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png\" group-title=\"Sports\"",
-      "ESPN Latin America Colombia (1080p)",
-      [
-        "http://181.78.211.244:8005/play/a08q/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Premier League",
-    "title": "Bournemouth vs Aston Villa",
-    "start": 1798911000.0,
-    "stop": 1798918200.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPNLatinAmerica.us@Colombia\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png\" group-title=\"Sports\"",
-      "ESPN Latin America Colombia (1080p)",
-      [
-        "http://181.78.211.244:8005/play/a08q/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "La Liga",
-    "title": "Espanyol vs Barça",
-    "start": 1798920000.0,
-    "stop": 1798926900.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPNLatinAmerica.us@Colombia\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png\" group-title=\"Sports\"",
-      "ESPN Latin America Colombia (1080p)",
-      [
-        "http://181.78.211.244:8005/play/a08q/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Serie A",
-    "title": "Fiorentina vs Lazio",
-    "start": 1798898400.0,
-    "stop": 1798905600.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPNLatinAmerica.us@Mexico\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png\" http-user-agent=\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\" group-title=\"Sports\"",
-      "ESPN Latin America Mexico",
-      [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
-        "https://lilac19.pontiscloud.com/live/gt/ESPN/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Serie A",
-    "title": "Roma vs Frosinone",
-    "start": 1798909200.0,
-    "stop": 1798916400.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPNLatinAmerica.us@Mexico\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png\" http-user-agent=\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\" group-title=\"Sports\"",
-      "ESPN Latin America Mexico",
-      [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
-        "https://lilac19.pontiscloud.com/live/gt/ESPN/index.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Serie A",
-    "title": "Monza vs Milan",
-    "start": 1798919100.0,
-    "stop": 1798926300.0,
-    "live": false,
-    "female": false,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"ESPNLatinAmerica.us@Mexico\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png\" http-user-agent=\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36\" group-title=\"Sports\"",
-      "ESPN Latin America Mexico",
-      [
-        "#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
-        "https://lilac19.pontiscloud.com/live/gt/ESPN/index.m3u8"
       ]
     ]
   },
