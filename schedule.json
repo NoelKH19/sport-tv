@@ -47,36 +47,6 @@
   {
     "league": "Serie A",
     "title": "Serie A Women | Ternana Women - Inter Mailand",
-    "start": 1798706280.0,
-    "stop": 1798714080.0,
-    "live": false,
-    "female": true,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
-      "DAZN Heldinnen x Pluto TV",
-      [
-        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Serie A",
-    "title": "Serie A Women | Parma - SSC Neapel",
-    "start": 1798714080.0,
-    "stop": 1798721880.0,
-    "live": false,
-    "female": true,
-    "channel": [
-      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
-      "DAZN Heldinnen x Pluto TV",
-      [
-        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
-      ]
-    ]
-  },
-  {
-    "league": "Serie A",
-    "title": "Serie A Women | Ternana Women - Inter Mailand",
     "start": 1798731000.0,
     "stop": 1798738800.0,
     "live": false,
@@ -94,6 +64,36 @@
     "title": "Serie A Women | Parma - SSC Neapel",
     "start": 1798738800.0,
     "stop": 1798746600.0,
+    "live": false,
+    "female": true,
+    "channel": [
+      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
+      "DAZN Heldinnen x Pluto TV",
+      [
+        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
+      ]
+    ]
+  },
+  {
+    "league": "Serie A",
+    "title": "Serie A Women | Ternana Women - Inter Mailand",
+    "start": 1798755720.0,
+    "stop": 1798763520.0,
+    "live": false,
+    "female": true,
+    "channel": [
+      "#EXTINF:-1 tvg-id=\"DAZNHeldinnenxPlutoTV.de@DACH\" tvg-logo=\"https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png\" group-title=\"Sports\"",
+      "DAZN Heldinnen x Pluto TV",
+      [
+        "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8"
+      ]
+    ]
+  },
+  {
+    "league": "Serie A",
+    "title": "Serie A Women | Parma - SSC Neapel",
+    "start": 1798763520.0,
+    "stop": 1798771320.0,
     "live": false,
     "female": true,
     "channel": [
@@ -169,6 +169,21 @@
     "title": "Real Sociedad vs Osasuna",
     "start": 1798911000.0,
     "stop": 1798918200.0,
+    "live": false,
+    "female": false,
+    "channel": [
+      "#EXTINF:-1 tvg-id=\"ESPN3LatinAmerica.us@South\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png\" group-title=\"Sports\"",
+      "ESPN 3 Latin America (1080p)",
+      [
+        "http://38.250.174.39:8199/play/a01l/index.m3u8"
+      ]
+    ]
+  },
+  {
+    "league": "Ligue 1",
+    "title": "Monaco vs Nice",
+    "start": 1798920000.0,
+    "stop": 1798927200.0,
     "live": false,
     "female": false,
     "channel": [
