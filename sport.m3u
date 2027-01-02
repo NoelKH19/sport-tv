@@ -1,6 +1,6 @@
 #EXTM3U
 # Football data provided by the Football-Data.org API
-#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="LIVE",NE PROGRAM | FUTBOLL FEMRA | Serie A Women | Ternana Women - Inter Mailand | DAZN Heldinnen x Pluto TV
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="LIVE",NE PROGRAM | FUTBOLL FEMRA | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
 https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
 #EXTINF:-1 group-title="FIFA World Cup",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/1.m3u8
@@ -98,9 +98,7 @@ http://38.250.174.39:8199/play/a01l/index.m3u8
 http://38.250.174.39:8199/play/a03i/index.m3u8
 #EXTINF:-1 group-title="Liga Portugal",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/13.m3u8
-#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",NE PROGRAM 09:28 | Serie A Women | Ternana Women - Inter Mailand | DAZN Heldinnen x Pluto TV
-https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
-#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 11:38 | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",NE PROGRAM 11:38 | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
 https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
 #EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 16:08 | Serie A Women | Ternana Women - Inter Mailand | DAZN Heldinnen x Pluto TV
 https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
