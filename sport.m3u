@@ -6,6 +6,8 @@ https://rundle.tv/proxy5.php?src=https://cdn.akamaisla.shop/duk1/o49t74sjf.asp
 https://rundle.tv/proxy5.php?src=https://cdn.scottystreen.shop/duk3/ufs0c7l08c5leog.asp
 #EXTINF:-1 tvg-id="ESPN4LatinAmerica.us@South" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/960px-ESPN_4_logo.svg.png" group-title="LIVE",NE PROGRAM | Serie A | Fiorentina vs Lazio | ESPN 4 Latin America (1080p)
 http://38.250.174.39:8199/play/a03i/index.m3u8
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="LIVE",NE PROGRAM | FUTBOLL FEMRA | Serie A Women | Ternana Women - Inter Mailand | DAZN Heldinnen x Pluto TV
+https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
 #EXTINF:-1 group-title="FIFA World Cup",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/1.m3u8
 #EXTINF:-1 group-title="UEFA European Championship",NUK KA NDESHJE TE KONFIRMUARA
@@ -78,7 +80,7 @@ https://example.invalid/no-match/11.m3u8
 http://38.250.174.39:8199/play/a03i/index.m3u8
 #EXTINF:-1 group-title="Liga Portugal",NUK KA NDESHJE TE KONFIRMUARA
 https://example.invalid/no-match/13.m3u8
-#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 16:08 | Serie A Women | Ternana Women - Inter Mailand | DAZN Heldinnen x Pluto TV
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",NE PROGRAM 16:08 | Serie A Women | Ternana Women - Inter Mailand | DAZN Heldinnen x Pluto TV
 https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
 #EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="FUTBOLL FEMRA",SOT 18:19 | Serie A Women | Parma - SSC Neapel | DAZN Heldinnen x Pluto TV
 https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
